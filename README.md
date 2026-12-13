@@ -243,3 +243,56 @@ Complete analysis and conclusions are available in:
 
 Build and compare Linear Regression,
 Ridge Regression, and Random Forest models.
+
+
+## Goal 02 — Machine Learning Prediction
+
+The objective of Goal 02 is to develop and compare
+machine learning models for predicting concrete
+compressive strength.
+
+### Task 07 — ML Data Preparation
+
+The existing group-aware train-test split was
+reused to maintain consistency.
+
+#### Dataset Summary
+
+| Dataset | Observations |
+|---|---:|
+| Original dataset | 1,030 |
+| Training dataset | 828 |
+| Test dataset | 202 |
+| Unique training dataset | 803 |
+
+### Data Preparation Decisions
+
+- Verified feature names and numerical data types.
+- Checked for missing values.
+- Confirmed no identical input mixtures across
+  training and test datasets.
+- Excluded exact duplicate rows from training.
+- Selected five-fold GroupKFold cross-validation.
+- Planned feature scaling within ML pipelines.
+- Reserved the test dataset for final evaluation.
+
+### Planned Machine Learning Models
+
+1. Linear Regression
+2. Ridge Regression
+3. Random Forest Regression
+
+### Evaluation Metrics
+
+- MAE
+- RMSE
+- R-squared
+- Cross-validation performance
+
+### Detailed Analysis
+
+See [Machine Learning Notebook](notebooks/04_ml_prediction.ipynb).
+
+### Next Step
+
+Task #08 — Linear Regression Model.
