@@ -335,3 +335,56 @@ See [Machine Learning Notebook](notebooks/04_ml_prediction.ipynb).
 ### Next Step
 
 Task #09 — Ridge Regression Model.
+
+## Task 09 — Ridge Regression Prediction
+
+Ridge Regression was implemented to investigate
+whether L2 regularization improves concrete
+compressive strength predictions.
+
+### Model Configuration
+
+- Algorithm: Scikit-learn Ridge
+- Preprocessing: StandardScaler
+- Training observations: 803
+- Input features: 8
+- Hyperparameter tuning: GridSearchCV
+- Validation: Group-aware nested cross-validation
+
+### Hyperparameter Tuning
+
+The regularization parameter alpha was selected
+based on cross-validation RMSE.
+
+- Tested alpha values: 0.01, 0.1, 1, 10, 100, 1000
+- Selected alpha: 0.1
+
+### Cross-Validation Results
+
+| Metric | Mean Result |
+|---|---|
+| MAE | 8.2355 MPa |
+| RMSE | 10.3416 MPa |
+| R-squared | 0.5988 |
+Standard deviation of RMSE: 0.4502 MPa.
+
+### Ridge Regression Visualizations
+
+![Ridge Predictions](reports/figures/ridge_regression_predictions.png)
+
+![Ridge Alpha Tuning](reports/figures/ridge_alpha_tuning.png)
+
+### Comparison With Linear Regression
+
+Ridge Regression produced almost identical performance to Linear Regression.
+Linear Regression achieved slightly better MAE, RMSE, and R-squared values. Therefore, L2 regularization did not provide a meaningful improvement in prediction performance.
+The Ridge coefficients were also very similar to the Linear Regression coefficients, indicating that regularization had only a small effect on the model.
+
+
+### Detailed Analysis
+
+See [Machine Learning Notebook](notebooks/04_ml_prediction.ipynb).
+
+### Next Step
+
+Task #10 — Random Forest Regression Model.
