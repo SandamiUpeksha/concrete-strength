@@ -296,3 +296,42 @@ See [Machine Learning Notebook](notebooks/04_ml_prediction.ipynb).
 ### Next Step
 
 Task #08 — Linear Regression Model.
+
+## Task 08 — Linear Regression Prediction
+
+Linear Regression was developed as the first
+machine learning model for predicting concrete
+compressive strength.
+
+### Model Configuration
+
+- Algorithm: Scikit-learn LinearRegression
+- Preprocessing: StandardScaler
+- Training samples: 803
+- Input features: 8
+- Validation: Five-fold GroupKFold
+
+### Cross-Validation Results
+
+| Metric | 8.2299 |
+|---|---|
+| MAE |10.3406 MPa |
+| RMSE | 0.5989 MPa |
+| R-squared | 0.4016 |
+
+### Prediction Visualization
+
+![Linear Regression Predictions](reports/figures/linear_regression_predictions.png)
+
+### Key Findings
+
+[Summarize actual prediction performance
+and observations from the graph.]
+
+### Detailed Analysis
+
+See [Machine Learning Notebook](notebooks/04_ml_prediction.ipynb).
+
+### Next Step
+
+Task #09 — Ridge Regression Model.
