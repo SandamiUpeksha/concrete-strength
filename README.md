@@ -388,3 +388,60 @@ See [Machine Learning Notebook](notebooks/04_ml_prediction.ipynb).
 ### Next Step
 
 Task #10 — Random Forest Regression Model.
+
+## Task 10 — Random Forest Regression
+
+A Random Forest Regression model was developed
+to predict concrete compressive strength and
+investigate nonlinear relationships.
+
+### Model Configuration
+
+- Algorithm: RandomForestRegressor
+- Training observations: 803
+- Input features: 8
+- Hyperparameter tuning: GridSearchCV
+- Validation: Group-aware nested cross-validation
+
+### Hyperparameter Tuning
+
+The following parameters were investigated:
+
+- n_estimators
+- max_depth
+- min_samples_leaf
+- max_features
+
+### Cross-Validation Results
+
+| Metric | Mean Result |
+|---|---|
+| MAE | 3.7734 MPa |
+| RMSE | 5.1489 MPa |
+| R-squared | 0.8997 |
+
+### Feature Importance
+
+The predictive importance of concrete ingredients
+and curing age was investigated using:
+
+- Built-in Random Forest feature importance
+- Permutation feature importance
+
+### Visualizations
+
+#### Actual vs Predicted Strength
+
+![Random Forest Predictions](reports/figures/random_forest_predictions.png)
+
+#### Feature Importance
+
+![Random Forest Feature Importance](reports/figures/random_forest_feature_importance.png)
+
+### Detailed Analysis
+
+See [Machine Learning Notebook](notebooks/04_ml_prediction.ipynb).
+
+### Next Step
+
+Task 11 — Model Evaluation & Comparison.
