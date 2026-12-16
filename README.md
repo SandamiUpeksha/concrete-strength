@@ -445,3 +445,31 @@ See [Machine Learning Notebook](notebooks/04_ml_prediction.ipynb).
 ### Next Step
 
 Task 11 — Model Evaluation & Comparison.
+## Model Evaluation & Comparison
+
+Three regression models were evaluated to identify the best-performing model for predicting concrete compressive strength.
+
+### Models Evaluated
+
+- Linear Regression
+- Ridge Regression
+- Random Forest Regression
+
+### Evaluation Metrics
+
+- Mean Absolute Error (MAE)
+- Root Mean Squared Error (RMSE)
+- R-squared (R²)
+- Standard Deviation of RMSE
+
+### Model Comparison
+
+Random Forest Regression achieved the best overall predictive performance, with lower MAE and RMSE and higher R-squared compared with Linear Regression and Ridge Regression.
+
+### Visualizations
+
+Model comparison figures are available in [`reports/figures/`](reports/figures/).
+
+### Findings
+
+Detailed model evaluation results and interpretations are documented in the [Machine Learning Notebook](notebooks/04_ml_prediction.ipynb).
