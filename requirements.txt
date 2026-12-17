@@ -10,3 +10,6 @@ xlrd
 jupyter
 ipykernel
 pathlib
+notebook
+openpyxl
+

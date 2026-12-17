@@ -644,4 +644,186 @@ Detailed analysis is documented in:
 
 `notebooks/05_model_reliability.ipynb`
 
+# Concrete Strength: Statistical Analysis and Prediction
+
+## Project Overview
+
+This project investigates the relationships between concrete ingredients, curing age, and compressive strength. Statistical analysis and machine learning techniques are used to analyse the dataset and predict concrete compressive strength.
+
+The project also evaluates model prediction errors, reliability across different concrete conditions, and limitations.
+
+## Dataset
+
+The project uses the Concrete Compressive Strength dataset.
+
+- Total observations: 1,030
+- Input features: 8
+- Target variable: Concrete compressive strength
+- Target unit: MPa
+
+### Input Features
+
+- Cement
+- Blast Furnace Slag
+- Fly Ash
+- Water
+- Superplasticizer
+- Coarse Aggregate
+- Fine Aggregate
+- Age
+
+## Project Objectives
+
+1. Understand and preprocess the concrete strength dataset.
+2. Explore the distributions and relationships between variables.
+3. Perform correlation and statistical analysis.
+4. Develop machine learning models to predict concrete strength.
+5. Compare prediction performance.
+6. Evaluate model reliability and prediction errors.
+7. Identify limitations and provide recommendations.
+
+## Methods and Models
+
+### Statistical Analysis
+
+- Exploratory Data Analysis (EDA)
+- Pearson correlation analysis
+- Multiple Linear Regression
+- Regression diagnostics
+
+### Machine Learning
+
+The following models were developed:
+
+- Linear Regression
+- Ridge Regression
+- Random Forest Regression
+
+### Evaluation Metrics
+
+- Mean Absolute Error (MAE)
+- Root Mean Squared Error (RMSE)
+- R-squared (R²)
+
+### Model Reliability
+
+- Residual analysis
+- Reliability analysis by concrete age
+- Reliability analysis by concrete strength
+- What-if experiments
+- Model limitations and recommendations
+
+## Key Findings
+
+### Statistical Analysis
+
+- Cement showed the strongest positive Pearson correlation with concrete strength (r = +0.498).
+- Water showed the strongest negative Pearson correlation (r = -0.290).
+- The OLS model achieved an R-squared of 0.6133 and an adjusted R-squared of 0.6094.
+
+### Machine Learning and Reliability
+
+- Random Forest demonstrated stronger overall prediction performance in the completed reliability analyses.
+- Linear Regression and Ridge Regression showed almost identical prediction behaviour.
+- Random Forest achieved an average group-level MAE of 3.9439 MPa.
+- Linear Regression and Ridge Regression each achieved an average group-level MAE of 8.6957 MPa.
+- Very-high-strength concrete was a challenging prediction group for all three models.
+- All models produced some prediction errors.
+
+The average group-level MAE values are descriptive summaries of the age-group and strength-group results. They are not independent test-set metrics.
+
+## Project Structure
+
+```text
+concrete-strength/
+│
+├── data/
+│   ├── raw/
+│   └── processed/
+│       └── concrete_clean.csv
+│
+├── notebooks/
+│   ├── 01_dataset_understanding.ipynb
+│   ├── 02_data_quality.ipynb
+│   ├── 03_statistical_analysis.ipynb
+│   ├── 04_ml_prediction.ipynb
+│   └── 05_model_reliability.ipynb
+│
+├── models/
+│   └── best_model.joblib
+│
+├── reports/
+│   ├── figures/
+│   └── final_report.md
+│
+├── requirements.txt
+├── README.md
+└── .gitignore
+```
+
+## How to Run the Project
+
+### 1. Clone the repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd concrete-strength
+```
+
+### 2. Create a virtual environment
+
+```bash
+python -m venv .venv
+```
+
+### 3. Activate the environment
+
+Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+### 4. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 5. Open the project
+
+```bash
+code .
+```
+
+Open the notebooks in the `notebooks/` folder and run them using the project's Python environment.
+
+## Final Report
+
+The complete scientific report is available at:
+
+`reports/final_report.md`
+
+The notebooks contain the detailed analysis, model development, visualizations, and reliability evaluation.
+
+## Limitations
+
+- The dataset contains a limited number of observations.
+- Predictions may be less reliable for unfamiliar concrete mixtures.
+- Some real-world factors are not represented in the dataset.
+- What-if experiments do not establish causal relationships.
+- Independent validation is needed before practical application.
+
+## Conclusion
+
+Random Forest was identified as the preferred model among the three evaluated models based on the completed prediction reliability analyses.
+
+However, its predictions are not perfectly accurate and should not replace laboratory concrete strength testing.
+
+The project demonstrates how statistical analysis and machine learning can support concrete strength estimation while highlighting the importance of evaluating model reliability and limitations.
+
+## Project Status
+
+**Completed — Final Scientific Report and GitHub Documentation**
+
 

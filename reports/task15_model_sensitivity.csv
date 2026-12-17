@@ -1,0 +1,10 @@
+Experiment,Model,Maximum_Absolute_Change_MPa
+Cement,Linear Regression,25.690307261308256
+Cement,Ridge Regression,25.69031325614926
+Cement,Random Forest,9.510803328049008
+Water,Linear Regression,5.788113575459299
+Water,Ridge Regression,5.78834205416041
+Water,Random Forest,3.0753766715799884
+Age,Linear Regression,39.241788455501656
+Age,Ridge Regression,39.24177978272666
+Age,Random Forest,6.30253754465285
