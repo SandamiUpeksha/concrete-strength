@@ -590,3 +590,58 @@ Detailed analysis is documented in:
 
 `notebooks/05_model_reliability.ipynb`
 
+Task 15 — Model Reliability Findings & Conclusions
+
+## Model Reliability Findings & Conclusions
+
+This task summarizes the reliability analysis of
+Linear Regression, Ridge Regression, and Random Forest
+Regression.
+
+### Analysis Performed
+
+- Residual analysis and prediction errors
+- Reliability across concrete age groups
+- Reliability across concrete strength groups
+- What-if experiments
+- Model sensitivity comparison
+- Model limitations and recommendations
+
+### Key Findings
+
+- Random Forest demonstrated better overall prediction
+  performance.
+- Linear Regression and Ridge Regression showed
+  similar prediction behaviour.
+- Very-high-strength concrete was a challenging
+  prediction group.
+- Prediction performance varied across concrete
+  conditions.
+- All models had some prediction errors.
+
+### Results
+
+Task 15 results are available in:
+
+- `reports/task15_model_sensitivity.csv`
+- `reports/task15_reliability_summary.csv`
+
+Visualization:
+
+- `reports/figures/task15_model_sensitivity.png`
+
+### Conclusion
+
+Random Forest was identified as the preferred model
+among the three evaluated models based on the previous
+reliability analyses.
+
+However, predictions should be interpreted carefully
+because of prediction errors, dataset limitations,
+and unobserved real-world factors.
+
+Detailed analysis is documented in:
+
+`notebooks/05_model_reliability.ipynb`
+
+
