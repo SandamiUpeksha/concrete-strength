@@ -498,3 +498,35 @@ Generated figures are available in [`reports/figures/`](reports/figures/).
 Residual analysis helped investigate prediction bias, error variability, and model limitations.
 
 Detailed results and interpretations are documented in [`notebooks/05_model_reliability.ipynb`](notebooks/05_model_reliability.ipynb).
+
+Task 13 — Reliability Analysis by Concrete Age & Strength
+
+## Reliability Analysis by Concrete Age & Strength
+
+Reliability analysis was performed to investigate whether the prediction performance of the three regression models varied across concrete curing ages and compressive strength levels.
+
+### Models Analysed
+
+- Linear Regression
+- Ridge Regression
+- Random Forest Regression
+
+### Analysis Performed
+
+- Prediction performance by concrete age
+- Prediction performance by actual strength group
+- MAE and RMSE comparison
+- R-squared comparison
+- Residual bias analysis
+- Identification of groups with larger prediction errors
+
+### Results
+
+Group-level evaluation results are available in:
+
+- `reports/age_reliability_results.csv`
+- `reports/strength_reliability_results.csv`
+
+Visualizations are available in `reports/figures/`.
+
+Detailed findings are documented in `notebooks/05_model_reliability.ipynb`.
