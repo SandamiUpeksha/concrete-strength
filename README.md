@@ -473,3 +473,28 @@ Model comparison figures are available in [`reports/figures/`](reports/figures/)
 ### Findings
 
 Detailed model evaluation results and interpretations are documented in the [Machine Learning Notebook](notebooks/04_ml_prediction.ipynb).
+
+Task 12 — Residual Analysis & Prediction Errors
+## Residual Analysis & Prediction Errors
+
+Residual analysis was performed to investigate prediction errors produced by Linear Regression, Ridge Regression, and Random Forest Regression.
+
+### Analysis Performed
+
+- Actual vs Predicted comparison
+- Residual calculation
+- Residual distribution analysis
+- Residuals vs Predicted plots
+- Q-Q plot analysis
+- Prediction error comparison
+- Identification of large prediction errors
+
+### Visualizations
+
+Generated figures are available in [`reports/figures/`](reports/figures/).
+
+### Findings
+
+Residual analysis helped investigate prediction bias, error variability, and model limitations.
+
+Detailed results and interpretations are documented in [`notebooks/05_model_reliability.ipynb`](notebooks/05_model_reliability.ipynb).
