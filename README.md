@@ -530,3 +530,63 @@ Group-level evaluation results are available in:
 Visualizations are available in `reports/figures/`.
 
 Detailed findings are documented in `notebooks/05_model_reliability.ipynb`.
+
+Task 14 — What-If Experiments & Model Limitations
+## What-If Experiments & Model Limitations
+
+What-if experiments were conducted to investigate how
+changes in concrete ingredients and curing age influence
+predicted compressive strength.
+
+### Models Analysed
+
+- Linear Regression
+- Ridge Regression
+- Random Forest Regression
+
+### Experiments Performed
+
+1. Cement quantity variation
+2. Water quantity variation
+3. Curing age variation
+4. Comparison of model prediction responses
+
+### Model Limitations
+
+- Limited dataset size
+- Prediction errors
+- Nonlinear relationships
+- Unseen concrete mixtures
+- Lack of causal interpretation
+- Real-world environmental factors
+
+### Results
+
+Experimental results are available in:
+
+- `reports/whatif_cement_results.csv`
+- `reports/whatif_water_results.csv`
+- `reports/whatif_age_results.csv`
+- `reports/whatif_combined_results.csv`
+
+### Visualizations
+
+Generated figures are available in:
+
+- `reports/figures/whatif_cement_experiment.png`
+- `reports/figures/whatif_water_experiment.png`
+- `reports/figures/whatif_age_experiment.png`
+
+### Conclusion
+
+What-if experiments provided insights into model
+prediction behaviour and sensitivity to changes in
+concrete ingredients and curing age.
+
+The analysis also identified important limitations
+that should be considered when interpreting predictions.
+
+Detailed analysis is documented in:
+
+`notebooks/05_model_reliability.ipynb`
+

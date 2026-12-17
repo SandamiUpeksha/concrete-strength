@@ -1,0 +1,10 @@
+Cement,Model,Predicted_Strength,Experiment,Water,Age
+491.0,Linear Regression,48.132165909507435,Cement,,
+491.0,Ridge Regression,48.13212792709558,Cement,,
+491.0,Random Forest,48.55655808267264,Cement,,
+,Linear Regression,16.65374507273988,Water,228.0,
+,Ridge Regression,16.653472616785912,Water,228.0,
+,Random Forest,35.97037808304364,Water,228.0,
+,Linear Regression,61.683647103700835,Age,,365.0
+,Ridge Regression,61.68359445367298,Age,,365.0
+,Random Forest,45.34829229927648,Age,,365.0

@@ -1,0 +1,4 @@
+Water,Model,Predicted_Strength,Change_from_Baseline
+228.0,Linear Regression,16.65374507273988,-5.788113575459299
+228.0,Ridge Regression,16.653472616785912,-5.78834205416041
+228.0,Random Forest,35.97037808304364,-3.0753766715799884
