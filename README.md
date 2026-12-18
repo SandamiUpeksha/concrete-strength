@@ -391,58 +391,72 @@ Task #10 — Random Forest Regression Model.
 
 ## Task 10 — Random Forest Regression
 
-A Random Forest Regression model was developed
-to predict concrete compressive strength and
-investigate nonlinear relationships.
+Random Forest Regression was implemented to investigate whether nonlinear relationships improve concrete compressive strength prediction.
 
 ### Model Configuration
 
-- Algorithm: RandomForestRegressor
+- Algorithm: Scikit-learn RandomForestRegressor
 - Training observations: 803
 - Input features: 8
-- Hyperparameter tuning: GridSearchCV
+- Hyperparameter tuning: RandomizedSearchCV
 - Validation: Group-aware nested cross-validation
 
 ### Hyperparameter Tuning
 
-The following parameters were investigated:
+The following parameters were optimized:
 
 - n_estimators
 - max_depth
 - min_samples_leaf
 - max_features
 
+**Selected hyperparameters:**
+
+- n_estimators: 200
+- max_depth: 16
+- min_samples_leaf: 1
+- max_features: 1.0
+
 ### Cross-Validation Results
 
 | Metric | Mean Result |
-|---|---|
-| MAE | 3.7734 MPa |
-| RMSE | 5.1489 MPa |
-| R-squared | 0.8997 |
+|---|---:|
+| MAE | 3.8019 MPa |
+| RMSE | 5.1810 MPa |
+| R-squared | 0.8985 |
 
-### Feature Importance
-
-The predictive importance of concrete ingredients
-and curing age was investigated using:
-
-- Built-in Random Forest feature importance
-- Permutation feature importance
-
-### Visualizations
-
-#### Actual vs Predicted Strength
+### Prediction Visualization
 
 ![Random Forest Predictions](reports/figures/random_forest_predictions.png)
 
-#### Feature Importance
+### Feature Importance
 
-![Random Forest Feature Importance](reports/figures/random_forest_feature_importance.png)
+Permutation feature importance was used to investigate which inputs contributed most to Random Forest prediction performance.
+
+![Feature Importance](reports/figures/random_forest_feature_importance.png)
+
+**Most important predictive features:**
+
+1. Age
+2. Cement
+3. Water
+4. Blast furnace slag
+5. Superplasticizer
+
+### Key Findings
+
+- **Prediction performance:** Random Forest achieved a mean RMSE of 5.1810 MPa and an R-squared of 0.8985.
+- **Most useful predictive features:** Age and cement showed the highest permutation importance, followed by water.
+- **Comparison with linear models:** Random Forest achieved substantially lower prediction error than the linear models, suggesting that nonlinear modelling improved prediction performance.
 
 ### Detailed Analysis
 
 See [Machine Learning Notebook](notebooks/04_ml_prediction.ipynb).
 
 ### Next Step
+
+Task #11 — Model Evaluation & Comparison.
+
 
 Task 11 — Model Evaluation & Comparison.
 ## Model Evaluation & Comparison
