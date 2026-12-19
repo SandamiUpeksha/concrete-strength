@@ -509,29 +509,79 @@ Model comparison figures are available in [`reports/figures/`](reports/figures/)
 Detailed model evaluation results and interpretations are documented in the [Machine Learning Notebook](notebooks/04_ml_prediction.ipynb).
 
 Task 12 — Residual Analysis & Prediction Errors
-## Residual Analysis & Prediction Errors
+## Goal 03 — Model Reliability
 
-Residual analysis was performed to investigate prediction errors produced by Linear Regression, Ridge Regression, and Random Forest Regression.
+The objective of Goal 03 is to investigate when the selected model produces accurate or inaccurate concrete strength predictions.
 
-### Analysis Performed
+### Task 12 — Residual Analysis & Prediction Errors
 
-- Actual vs Predicted comparison
-- Residual calculation
-- Residual distribution analysis
-- Residuals vs Predicted plots
-- Q-Q plot analysis
-- Prediction error comparison
-- Identification of large prediction errors
+Residuals and absolute prediction errors were analyzed using the 202 held-out test observations. The selected model was Random Forest Regression, finalized during Task 11. No model retraining or hyperparameter tuning was performed during this analysis.
 
-### Visualizations
+### Error Summary
 
-Generated figures are available in [`reports/figures/`](reports/figures/).
+| Metric | Result |
+|---|---:|
+| Mean Residual | Calculate from test predictions |
+| MAE | 3.4386 MPa |
+| RMSE | 5.3464 MPa |
+| Median Absolute Error | Calculate from test predictions |
+| 90th Percentile Error | Calculate from test predictions |
+| Maximum Absolute Error | Calculate from test predictions |
 
-### Findings
+The model achieved a test MAE of 3.4386 MPa, meaning that its predictions differed from actual concrete strength values by approximately 3.44 MPa on average. The RMSE was 5.3464 MPa, indicating that larger prediction errors also contributed to the overall error.
 
-Residual analysis helped investigate prediction bias, error variability, and model limitations.
+### Residual Analysis
 
-Detailed results and interpretations are documented in [`notebooks/05_model_reliability.ipynb`](notebooks/05_model_reliability.ipynb).
+![Residuals](reports/figures/best_model_residuals.png)
+
+Residual analysis was used to investigate the differences between actual and predicted concrete strength values. Positive residuals represent underpredictions, while negative residuals represent overpredictions.
+
+The residual plot helps identify possible systematic prediction patterns and changes in prediction error across different predicted strength values.
+
+### Error Distribution
+
+![Error Distribution](reports/figures/best_model_error_distribution.png)
+
+The residual distribution was examined to investigate the spread and concentration of prediction errors. It also helps identify whether the model shows a tendency towards overprediction or underprediction.
+
+### Absolute Error vs Strength
+
+![Absolute Error](reports/figures/absolute_error_vs_strength.png)
+
+Absolute prediction errors were compared with actual concrete strength values to investigate whether prediction accuracy changes across different strength levels.
+
+### Key Findings
+
+- **Average prediction error:** The model achieved an MAE of 3.4386 MPa on the held-out test dataset.
+- **Prediction bias:** The mean residual is required to determine whether the model tends to overpredict or underpredict strength.
+- **Large errors:** RMSE was higher than MAE, suggesting that larger prediction errors contribute to the overall error.
+- **Error patterns:** Residual and absolute-error plots were used to investigate systematic patterns and changes in prediction accuracy across strength levels.
+
+### Limitations
+
+- The analysis describes prediction performance on the available held-out test dataset.
+- Some concrete mixtures may be underrepresented.
+- Large errors may occur for unusual concrete mixtures.
+- Residual patterns do not establish causal relationships.
+- Repeated test observations can influence the calculated metrics.
+- Prediction accuracy on new external datasets has not been established.
+- Error analysis alone cannot establish whether the model is safe for engineering decisions.
+
+### Conclusion
+
+Residual analysis provided additional information about the prediction errors of the selected Random Forest Regression model.
+
+The analysis investigated average prediction error, prediction bias, error distribution, and possible systematic patterns. The results provide further information about model reliability beyond MAE, RMSE, and R-squared.
+
+The selected model was not changed using the held-out test results.
+
+### Detailed Analysis
+
+See [Model Reliability Notebook](notebooks/05_model_reliability.ipynb).
+
+### Next Step
+
+**Task #13 — Reliability by Concrete Age & Strength.**
 
 Task 13 — Reliability Analysis by Concrete Age & Strength
 
