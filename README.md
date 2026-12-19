@@ -391,67 +391,87 @@ Task #10 — Random Forest Regression Model.
 
 ## Task 10 — Random Forest Regression
 
-Random Forest Regression was implemented to investigate whether nonlinear relationships improve concrete compressive strength prediction.
+## Goal 02 — Machine Learning Results
 
-### Model Configuration
+Three machine learning models were developed to predict concrete compressive strength:
 
-- Algorithm: Scikit-learn RandomForestRegressor
-- Training observations: 803
-- Input features: 8
-- Hyperparameter tuning: RandomizedSearchCV
-- Validation: Group-aware nested cross-validation
+1. Linear Regression
+2. Ridge Regression
+3. Random Forest Regression
 
-### Hyperparameter Tuning
+### Model Evaluation
 
-The following parameters were optimized:
+All models were compared using five-fold group-aware cross-validation.
 
-- n_estimators
-- max_depth
-- min_samples_leaf
-- max_features
+Ridge Regression and Random Forest used nested cross-validation to account for hyperparameter tuning.
 
-**Selected hyperparameters:**
+The primary model selection metric was Root Mean Squared Error (RMSE).
 
-- n_estimators: 200
-- max_depth: 16
-- min_samples_leaf: 1
-- max_features: 1.0
+### Cross-Validation Comparison
 
-### Cross-Validation Results
+| Model | MAE (MPa) | RMSE (MPa) | R² |
+|---|---:|---:|---:|
+| Linear Regression | 8.2299 | 10.3406 | 0.5989 |
+| Ridge Regression | 8.2355 | 10.3416 | 0.5988 |
+| Random Forest | 3.8019 | 5.1810 | 0.8985 |
 
-| Metric | Mean Result |
+### Model Comparison Visualization
+
+![Model Comparison](reports/figures/model_comparison_rmse.png)
+
+Random Forest achieved the lowest mean cross-validation RMSE and the highest R², indicating better predictive performance than the two linear regression models.
+
+### Selected Model
+
+**Best Model:** Random Forest Regression
+
+**Mean CV RMSE:** 5.1810 MPa
+
+**Selection Criterion:** Lowest mean cross-validation RMSE.
+
+### Final Test Results
+
+The selected Random Forest model was evaluated on 202 held-out test observations.
+
+| Evaluation Metric | Result |
 |---|---:|
-| MAE | 3.8019 MPa |
-| RMSE | 5.1810 MPa |
-| R-squared | 0.8985 |
+| Test MAE | 3.4386 MPa |
+| Test RMSE | 5.3464 MPa |
+| Test R² | 0.8853 |
 
-### Prediction Visualization
+The model achieved an R² of 0.8853, indicating that it explained approximately 88.53% of the variation in concrete compressive strength in the test dataset.
 
-![Random Forest Predictions](reports/figures/random_forest_predictions.png)
+### Actual vs Predicted Strength
 
-### Feature Importance
+![Test Predictions](reports/figures/best_model_test_predictions.png)
 
-Permutation feature importance was used to investigate which inputs contributed most to Random Forest prediction performance.
+The scatter plot shows that most predicted values were reasonably close to the actual concrete strength values.
 
-![Feature Importance](reports/figures/random_forest_feature_importance.png)
+Some larger prediction errors were observed among higher-strength concrete samples, with a tendency to underestimate certain high-strength values.
 
-**Most important predictive features:**
+Overall, the model demonstrated good predictive performance on unseen observations.
 
-1. Age
-2. Cement
-3. Water
-4. Blast furnace slag
-5. Superplasticizer
+### Saved Model
 
-### Key Findings
+The selected Random Forest model is available at:
 
-- **Prediction performance:** Random Forest achieved a mean RMSE of 5.1810 MPa and an R-squared of 0.8985.
-- **Most useful predictive features:** Age and cement showed the highest permutation importance, followed by water.
-- **Comparison with linear models:** Random Forest achieved substantially lower prediction error than the linear models, suggesting that nonlinear modelling improved prediction performance.
+`models/best_model.joblib`
+
+The final test predictions and evaluation results were saved in:
+
+- `reports/test_predictions.csv`
+- `reports/model_comparison.csv`
+- `reports/final_test_metrics.csv`
 
 ### Detailed Analysis
 
-See [Machine Learning Notebook](notebooks/04_ml_prediction.ipynb).
+See [Machine Learning Notebook](notebooks/04_ml_prediction.ipynb) for the complete model development, hyperparameter tuning, evaluation, and prediction analysis.
+
+### Next Goal
+
+**Goal 03 — Model Reliability**
+
+Investigate prediction errors, residual patterns, reliability across different concrete curing ages and strength levels, and model limitations.
 
 ### Next Step
 
