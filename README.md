@@ -583,37 +583,59 @@ See [Model Reliability Notebook](notebooks/05_model_reliability.ipynb).
 
 **Task #13 — Reliability by Concrete Age & Strength.**
 
-Task 13 — Reliability Analysis by Concrete Age & Strength
+## Task 13 — Reliability by Age & Strength
 
-## Reliability Analysis by Concrete Age & Strength
+The selected Random Forest Regression model was evaluated across different concrete curing ages and compressive strength ranges using the 202 held-out test observations.
 
-Reliability analysis was performed to investigate whether the prediction performance of the three regression models varied across concrete curing ages and compressive strength levels.
+### Reliability by Curing Age
 
-### Models Analysed
+Four curing age groups were investigated:
 
-- Linear Regression
-- Ridge Regression
-- Random Forest Regression
+- 1–7 days
+- 8–28 days
+- 29–90 days
+- More than 90 days
 
-### Analysis Performed
+Group-wise MAE, RMSE, and mean residual were calculated.
 
-- Prediction performance by concrete age
-- Prediction performance by actual strength group
-- MAE and RMSE comparison
-- R-squared comparison
-- Residual bias analysis
-- Identification of groups with larger prediction errors
+![RMSE by Curing Age](reports/figures/rmse_by_curing_age.png)
 
-### Results
+### Reliability by Concrete Strength
 
-Group-level evaluation results are available in:
+Four strength ranges were investigated:
 
-- `reports/age_reliability_results.csv`
-- `reports/strength_reliability_results.csv`
+- Below 20 MPa
+- 20 to below 40 MPa
+- 40 to below 60 MPa
+- 60 MPa and above
 
-Visualizations are available in `reports/figures/`.
+![RMSE by Strength](reports/figures/rmse_by_strength_range.png)
 
-Detailed findings are documented in `notebooks/05_model_reliability.ipynb`.
+### Key Findings
+
+- **Lowest error age group:** More than 90 days (RMSE: 2.3760 MPa).
+- **Highest error age group:** 29–90 days (RMSE: 6.1140 MPa).
+- **Lowest error strength group:** Below 20 MPa (RMSE: 2.6244 MPa).
+- **Highest error strength group:** 60 MPa and above (RMSE: 13.0982 MPa).
+- **Underrepresented groups:** The more-than-90-day age group had 21 observations, while the 60 MPa and above strength group had only 12 observations. Some age–strength combinations also contained fewer than 10 observations or were absent.
+
+The results indicate that prediction errors were substantially higher for the highest-strength concrete group. This group also showed a tendency towards underprediction.
+
+### Limitations
+
+Group-wise performance estimates depend on the number and diversity of test observations.
+
+Some age–strength combinations contained very few observations, limiting the reliability of detailed comparisons.
+
+The findings are descriptive and do not establish causation or guarantee prediction accuracy for new concrete mixtures.
+
+### Detailed Analysis
+
+See [Model Reliability Notebook](notebooks/05_model_reliability.ipynb).
+
+### Next Step
+
+**Task #14 — What-If Experiments & Model Limitations.**
 
 Task 14 — What-If Experiments & Model Limitations
 ## What-If Experiments & Model Limitations

@@ -1,0 +1,5 @@
+age_group,Below 20 MPa,20-<40 MPa,40-<60 MPa,60+ MPa
+1-7 days,31,13,7,0
+8-28 days,12,60,10,6
+29-90 days,0,15,21,6
+>90 days,0,7,14,0
