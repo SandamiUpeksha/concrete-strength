@@ -1,0 +1,16 @@
+Experiment,cement,blast_furnace_slag,fly_ash,water,superplasticizer,coarse_aggregate,fine_aggregate,age,Predicted Strength (MPa),Change vs Baseline (MPa),Percentage Change,Within Training Ranges,Nearest Training Distance,Similarity Flag,Needs Caution
+Curing Age,255.3,98.8,77.0,188.6,6.5,919.0,749.3,7.0,21.397816208991447,-12.64156996488703,,True,0.3350196758073738,Near observed combinations,False
+Curing Age,255.3,98.8,77.0,188.6,6.5,919.0,749.3,14.0,28.644261884731176,-5.395124289147301,,True,0.2233464505382492,Near observed combinations,False
+Curing Age,255.3,98.8,77.0,188.6,6.5,919.0,749.3,28.0,34.039386173878476,0.0,,True,0.0,Near observed combinations,False
+Curing Age,255.3,98.8,77.0,188.6,6.5,919.0,749.3,56.0,40.857862450971496,6.818476277093019,,True,0.4466929010764985,Near observed combinations,False
+Curing Age,255.3,98.8,77.0,188.6,6.5,919.0,749.3,90.0,43.22427435289529,9.184888179016816,,True,0.9891057095265323,Near observed combinations,False
+Cement Quantity,229.77,98.8,77.0,188.6,6.5,919.0,749.3,28.0,32.95317040419787,-1.0862157696806065,-10.0,True,0.24426946055238696,Near observed combinations,False
+Cement Quantity,242.535,98.8,77.0,188.6,6.5,919.0,749.3,28.0,33.19950424717742,-0.8398819267010538,-5.0,True,0.12213473027619359,Near observed combinations,False
+Cement Quantity,255.3,98.8,77.0,188.6,6.5,919.0,749.3,28.0,34.039386173878476,0.0,0.0,True,0.0,Near observed combinations,False
+Cement Quantity,268.065,98.8,77.0,188.6,6.5,919.0,749.3,28.0,38.715112980465335,4.675726806586859,5.0,True,0.12213473027619333,Near observed combinations,False
+Cement Quantity,280.83000000000004,98.8,77.0,188.6,6.5,919.0,749.3,28.0,40.490401048363296,6.4510148744848195,10.0,True,0.2442694605523872,Near observed combinations,False
+Water Quantity,255.3,98.8,77.0,169.74,6.5,919.0,749.3,28.0,44.91196372471431,10.872577550835835,-10.0,True,0.663162953199696,Near observed combinations,False
+Water Quantity,255.3,98.8,77.0,179.17,6.5,919.0,749.3,28.0,38.43424611659183,4.394859942713353,-5.0,True,0.4451873336764589,Near observed combinations,False
+Water Quantity,255.3,98.8,77.0,188.6,6.5,919.0,749.3,28.0,34.039386173878476,0.0,0.0,True,0.0,Near observed combinations,False
+Water Quantity,255.3,98.8,77.0,198.03,6.5,919.0,749.3,28.0,33.86142763709566,-0.1779585367828176,5.0,True,0.4348083474414818,Near observed combinations,False
+Water Quantity,255.3,98.8,77.0,207.46,6.5,919.0,749.3,28.0,33.636803620417815,-0.4025825534606611,10.0,True,0.7682282017153498,Near observed combinations,False

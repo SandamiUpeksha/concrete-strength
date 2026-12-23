@@ -640,62 +640,58 @@ See [Model Reliability Notebook](notebooks/05_model_reliability.ipynb).
 Task 14 — What-If Experiments & Model Limitations
 ## What-If Experiments & Model Limitations
 
-What-if experiments were conducted to investigate how
-changes in concrete ingredients and curing age influence
-predicted compressive strength.
+## Task 14 — What-If Experiments & Model Limitations
 
-### Models Analysed
+What-if experiments were conducted to investigate how the selected model's predictions respond to changes in concrete curing age, cement quantity, and water quantity.
 
-- Linear Regression
-- Ridge Regression
-- Random Forest Regression
+### Experimental Method
 
-### Experiments Performed
+An existing 28-day mixture was selected from the training dataset.
 
-1. Cement quantity variation
-2. Water quantity variation
-3. Curing age variation
-4. Comparison of model prediction responses
+One input variable was modified at a time, while all other model inputs remained unchanged.
 
-### Model Limitations
+### Experiment 01 — Curing Age
 
-- Limited dataset size
-- Prediction errors
-- Nonlinear relationships
-- Unseen concrete mixtures
-- Lack of causal interpretation
-- Real-world environmental factors
+Curing ages of 7, 14, 28, 56, and 90 days were investigated.
 
-### Results
+![Age Experiment](reports/figures/what_if_age.png)
 
-Experimental results are available in:
+### Experiment 02 — Cement Quantity
 
-- `reports/whatif_cement_results.csv`
-- `reports/whatif_water_results.csv`
-- `reports/whatif_age_results.csv`
-- `reports/whatif_combined_results.csv`
+Cement content was modified by -10%, -5%, 0%, +5%, and +10% relative to the baseline.
 
-### Visualizations
+![Cement Experiment](reports/figures/what_if_cement.png)
 
-Generated figures are available in:
+### Experiment 03 — Water Quantity
 
-- `reports/figures/whatif_cement_experiment.png`
-- `reports/figures/whatif_water_experiment.png`
-- `reports/figures/whatif_age_experiment.png`
+Water content was modified using the same percentage changes.
 
-### Conclusion
+![Water Experiment](reports/figures/what_if_water.png)
 
-What-if experiments provided insights into model
-prediction behaviour and sensitivity to changes in
-concrete ingredients and curing age.
+### Main Findings
 
-The analysis also identified important limitations
-that should be considered when interpreting predictions.
+- **Curing age prediction pattern:** Predicted strength increased from 21.398 MPa at 7 days to 43.224 MPa at 90 days.
+- **Cement prediction pattern:** Predicted strength generally increased as cement content increased, showing a nonlinear response.
+- **Water prediction pattern:** Predicted strength generally decreased as water content increased. Reducing water by 10% produced the highest prediction of 44.912 MPa.
+- **Unusual input combinations:** All 15 scenarios were within the observed training feature ranges. None were flagged for caution by the nearest-neighbor analysis.
 
-Detailed analysis is documented in:
+### Limitations
 
-`notebooks/05_model_reliability.ipynb`
+The experiments investigate model predictions rather than experimentally verified strength changes.
 
+Modifying individual ingredients may produce physically unrealistic mixtures.
+
+Similarity to training data does not guarantee prediction accuracy or physical feasibility.
+
+The results do not establish causation or guarantee structural engineering safety.
+
+### Detailed Analysis
+
+See [Model Reliability Notebook](notebooks/05_model_reliability.ipynb).
+
+### Next Step
+
+Task #15 — Model Reliability Findings & Conclusions.
 Task 15 — Model Reliability Findings & Conclusions
 
 ## Model Reliability Findings & Conclusions
