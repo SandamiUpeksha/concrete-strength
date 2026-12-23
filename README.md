@@ -694,57 +694,83 @@ See [Model Reliability Notebook](notebooks/05_model_reliability.ipynb).
 Task #15 — Model Reliability Findings & Conclusions.
 Task 15 — Model Reliability Findings & Conclusions
 
-## Model Reliability Findings & Conclusions
+## Goal 03 — Model Reliability Conclusions
 
-This task summarizes the reliability analysis of
-Linear Regression, Ridge Regression, and Random Forest
-Regression.
+The reliability of the selected concrete strength prediction model was investigated using residual analysis, group-wise error evaluation, and what-if experiments.
 
-### Analysis Performed
+### Methods Used
 
-- Residual analysis and prediction errors
-- Reliability across concrete age groups
-- Reliability across concrete strength groups
-- What-if experiments
-- Model sensitivity comparison
-- Model limitations and recommendations
+1. Residual and absolute error analysis.
+2. Reliability evaluation by curing age.
+3. Reliability evaluation by concrete strength.
+4. What-if experiments with model inputs.
+5. Training-data similarity analysis.
 
-### Key Findings
+### Main Findings
 
-- Random Forest demonstrated better overall prediction
-  performance.
-- Linear Regression and Ridge Regression showed
-  similar prediction behaviour.
-- Very-high-strength concrete was a challenging
-  prediction group.
-- Prediction performance varied across concrete
-  conditions.
-- All models had some prediction errors.
+**Selected Model:** Random Forest Regression
 
-### Results
+**Final Test Performance:**
 
-Task 15 results are available in:
+- MAE: 3.4386 MPa
+- RMSE: 5.3464 MPa
+- R-squared: 0.8853
+- Test observations: 202
 
-- `reports/task15_model_sensitivity.csv`
-- `reports/task15_reliability_summary.csv`
+**Residual Analysis:**
 
-Visualization:
+- Mean residual: 0.6108 MPa
+- Median absolute error: 2.2077 MPa
+- 90th percentile absolute error: 8.0258 MPa
+- Maximum absolute error: 28.4992 MPa
+- Errors above 10 MPa: 5.4455%
 
-- `reports/figures/task15_model_sensitivity.png`
+**Reliability by Curing Age:**
 
-### Conclusion
+- Lowest-error group: More than 90 days (RMSE: 2.3760 MPa).
+- Highest-error group: 29–90 days (RMSE: 6.1140 MPa).
 
-Random Forest was identified as the preferred model
-among the three evaluated models based on the previous
-reliability analyses.
+**Reliability by Concrete Strength:**
 
-However, predictions should be interpreted carefully
-because of prediction errors, dataset limitations,
-and unobserved real-world factors.
+- Lowest-error group: Below 20 MPa (RMSE: 2.6244 MPa).
+- Highest-error group: 60 MPa and above (RMSE: 13.0982 MPa).
 
-Detailed analysis is documented in:
+**What-If Experiments:**
 
-`notebooks/05_model_reliability.ipynb`
+- Curing age: Predicted strengths ranged from 21.3978 to 43.2243 MPa.
+- Cement: Predicted strengths ranged from 32.9532 to 40.4904 MPa.
+- Water: Predicted strengths ranged from 33.6368 to 44.9120 MPa.
+- Total scenarios: 15.
+- Scenarios flagged for caution: 0.
+
+### Limitations
+
+- Prediction errors differ across observations.
+- Some age and strength groups have limited data.
+- Unfamiliar mixtures may produce unreliable predictions.
+- What-if predictions do not establish causation.
+- Training-data similarity does not guarantee prediction accuracy.
+- Model results do not replace experimental verification or engineering judgment.
+
+### Final Conclusion
+
+The reliability analysis identified conditions under which the selected model showed smaller or larger prediction errors in the available test dataset.
+
+The Random Forest model demonstrated good overall predictive performance. However, prediction errors varied across curing-age and concrete-strength groups, with relatively larger errors observed for high-strength concrete.
+
+What-if experiments demonstrated the model's response to modified input variables but did not establish experimentally verified relationships.
+
+These findings do not guarantee prediction accuracy for all concrete mixtures.
+
+Further experimental validation is required before real-world engineering application.
+
+### Detailed Reliability Analysis
+
+See [Model Reliability Notebook](notebooks/05_model_reliability.ipynb).
+
+### Next Step
+
+Task #16 — Final Scientific Report, README & GitHub Documentation.
 
 # Concrete Strength: Statistical Analysis and Prediction
 
